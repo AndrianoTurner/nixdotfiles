@@ -17,6 +17,7 @@
     ./noctalia.nix
     ./zed-editor
     ./telegram.nix
+    ./kdeconnect.nix
   ];
 
   # GUI password prompt for polkit actions (run0, pkexec) on Wayland.
