@@ -25,7 +25,6 @@ in {
           "npm:@juicesharp/rpiv-todo@2.15.0"
           "npm:@juicesharp/rpiv-ask-user-question@2.15.0"
           "npm:billion-context@0.1.216"
-          "npm:pi-powerline-footer@0.22.0"
           "git:github.com/monadix/pi-universal-usage@52aed97d5c6c406aa45e09bbe235b866f8848677"
           "npm:@narumitw/pi-btw@0.63.9"
           "npm:pi-subagents@0.90.0"
