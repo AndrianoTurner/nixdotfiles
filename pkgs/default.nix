@@ -6,4 +6,5 @@ pkgs: {
   pi-acp = pkgs.callPackage ./pi-acp {};
   agent-browser-bin = pkgs.callPackage ./agent-browser-bin {};
   mihomo-router = pkgs.callPackage ./mihomo-router {};
+  kyocera-ecosys-m3655idn = pkgs.callPackage ./kyocera-ecosys-m3655idn {};
 }

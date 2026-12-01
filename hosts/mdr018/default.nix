@@ -16,6 +16,7 @@
     "${repoRoot}/modules/nixos/optional/throne.nix"
     "${repoRoot}/modules/nixos/optional/qemu.nix"
     "${repoRoot}/modules/nixos/optional/tor.nix"
+    "${repoRoot}/modules/nixos/optional/kyocera-m3655idn.nix"
   ];
 
   home-manager.users.andriano = import ./home.nix;
