@@ -1,45 +1,37 @@
-{pkgs, ...}: {
-  programs.neovim = {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
+  imports = [inputs.lazyvim-nix.homeManagerModules.default];
+
+  programs.lazyvim = {
     enable = true;
+
+    extras.lang = {
+      nix.enable = true;
+      rust.enable = true;
+      toml.enable = true;
+      typst.enable = true;
+    };
+
+    extraPackages = with pkgs; [
+      lua-language-server
+      nil
+      nixfmt
+      rust-analyzer
+      rustfmt
+      stylua
+      taplo
+      typst
+      unstablePkgs.tinymist
+      wl-clipboard
+    ];
+  };
+
+  programs.neovim = {
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
-    withRuby = false;
-    withPython3 = false;
-
-    plugins = with pkgs.vimPlugins; [
-      gruvbox-nvim
-      mini-nvim
-      mini-pick
-      blink-cmp
-      gitsigns-nvim
-      conform-nvim
-      typst-preview-nvim
-    ];
-
-    extraPackages = with pkgs;
-      [
-        wl-clipboard
-        git
-        ripgrep
-        fd
-        typst
-        evince
-        websocat
-
-        # LSP servers / formatters
-        rust-analyzer
-        rustfmt
-        lua-language-server
-        nil
-        nixfmt
-        taplo
-      ]
-      ++ [pkgs.unstablePkgs.tinymist];
-  };
-
-  xdg.configFile."nvim" = {
-    source = ./nvim;
-    recursive = true;
   };
 }
