@@ -32,11 +32,13 @@ prompts; do not suppress them or force noninteractive authentication.
 
 ## Privileged commands
 
-Use `run0` for commands that need root; `sudo` cannot authenticate from
-non-interactive tool calls. `run0` asks for the password in a GUI dialog, so it
-blocks until the user answers. It starts a fresh session without the caller's
-environment, so run it as `run0 --setenv=PATH <command>` unless the command is
-an absolute path. Elevated access does not relax the approval boundaries above.
+On this local machine, use `run0` for commands that need root; `sudo` cannot
+authenticate from non-interactive tool calls. `run0` asks for the password in a
+GUI dialog, so it blocks until the user answers. It starts a fresh session
+without the caller's environment, so run it as `run0 --setenv=PATH <command>`
+unless the command is an absolute path. On remote machines, use their normal
+privilege-escalation mechanism unless explicitly instructed otherwise. Elevated
+access does not relax the approval boundaries above.
 
 Prefer the smallest change that fully satisfies the request. Add documentation,
 rules, or abstractions only when they meet a concrete need; avoid repeating
@@ -84,7 +86,9 @@ Keep repository-specific instructions, skills, commands, and environment
 assumptions scoped to that repository. Do not copy them into global Pi settings,
 other repositories, or delegated tasks for unrelated projects. Use the current
 repository's tooling and dependency setup rather than imposing the configuration
-repository's workflow.
+repository's workflow. When a project has no `flake.nix`, use Nix to provide
+missing dependencies needed for the task, unless the project's instructions
+specify otherwise.
 
 ## Delegation and verification
 

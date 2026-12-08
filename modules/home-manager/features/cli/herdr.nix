@@ -1,5 +1,9 @@
-{pkgs, ...}: let
-  herdr = pkgs.unstablePkgs.herdr;
+{
+  inputs,
+  pkgs,
+  ...
+}: let
+  herdr = inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
   home.packages = [herdr pkgs.bun];
 

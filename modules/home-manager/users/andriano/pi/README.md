@@ -38,6 +38,19 @@ per-run `model: "provider/id"` overrides remain available. For example, select
 routine work when authorized by the user. These are explicit alternatives, not
 automatic fallbacks; the parent model and default provider are unchanged.
 
+## Review workflow
+
+Start Pi inside Herdr. Approve the plan in Plannotator, then press `Ctrl+Space`,
+`h` in Pi to open Hunk in an adjacent pane. When Hunk flags changed files,
+press `r` to refresh; pi-hunk does not reload the diff automatically. Press
+`Ctrl+Space`, `Enter` in Hunk to send queued inline comments as one Pi follow-up,
+or quit Hunk to send them. Use `/plannotator-review` for final browser review
+before committing.
+
+Nix supplies pi-hunk from its pinned npm release. Pi still installs the pinned
+Plannotator package and its dependencies on startup, so the first uncached
+launch needs access to the npm registry. No manual `pi install` is needed.
+
 ## Verification and deployment
 
 Follow `.pi/skills/nixos-checks/SKILL.md` for the format and current-host-only gates;

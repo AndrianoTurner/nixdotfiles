@@ -6,10 +6,54 @@
 }: let
   agentDir = "${config.home.homeDirectory}/.pi/agent";
   proxy = "http://localhost:2080";
+  piHunk = pkgs.runCommand "pi-hunk-2.5.0" {} ''
+    mkdir -p "$out"
+    tar -xzf ${pkgs.fetchurl {
+      url = "https://registry.npmjs.org/pi-hunk/-/pi-hunk-2.5.0.tgz";
+      hash = "sha256-6akkOW1sia+1vTtLotD0nQIZ17r50KvCIL2xuVtUvEQ=";
+    }} --strip-components=1 -C "$out"
+  '';
+  greatRussian = pkgs.fetchFromGitHub {
+    owner = "frolin";
+    repo = "great-russian-skill";
+    rev = "c9ba8661768927c21b7ba5608e63dce832c568b5";
+    hash = "sha256-w1XtzXXxj5x/7JEEtPbnpAjMpRCID6sKTZjxDo96kUI=";
+  };
+  humanizerRu = pkgs.fetchFromGitHub {
+    owner = "ilyautov";
+    repo = "humanizer-ru";
+    rev = "8441bb18b185041df7c79d28384b78809d3727fe";
+    hash = "sha256-V28kBJXny4wE3LF9pOt5rcChCjOPyO+4nUyfL9oOaLs=";
+  };
+  humanizer = pkgs.fetchFromGitHub {
+    owner = "blader";
+    repo = "humanizer";
+    rev = "a32f24407364c74c812b43c15926d638bee1e072";
+    hash = "sha256-QlDk018RSGwHeLbPGQXSvtFpQTSsD+3pEVdaigTb3zQ=";
+  };
 in {
-  imports = [inputs.pi.homeModules.default];
+  imports = [
+    inputs.pi.homeModules.default
+    inputs.hunk.homeManagerModules.default
+  ];
 
   config = {
+    programs.hunk = {
+      enable = true;
+      settings = {
+        mode = "split";
+        line_numbers = true;
+      };
+    };
+
+    home.file = {
+      ".pi/agent/extensions/herdr-agent-state.ts".source = "${inputs.herdr}/src/integration/assets/pi/herdr-agent-state.ts";
+      ".pi/agent/pi-hunk.json".text = builtins.toJSON {
+        mode = "multiplexer";
+        comments = "batch";
+        delivery = "followUp";
+      };
+    };
     programs.pi.coding-agent = {
       enable = true;
 
@@ -21,17 +65,18 @@ in {
 
         packages = [
           "npm:pi-web-access@0.48.0"
-          "npm:pi-agent-browser-native@0.9.41"
-          "npm:@juicesharp/rpiv-todo@2.15.0"
-          "npm:@juicesharp/rpiv-ask-user-question@2.15.0"
-          "npm:billion-context@0.1.216"
+          "npm:pi-agent-browser-native@0.9.65"
+          "npm:@juicesharp/rpiv-todo@2.16.0"
+          "npm:@juicesharp/rpiv-ask-user-question@2.16.0"
+          "npm:billion-context@0.1.219"
           "git:github.com/monadix/pi-universal-usage@52aed97d5c6c406aa45e09bbe235b866f8848677"
-          "npm:@narumitw/pi-btw@0.63.9"
+          "npm:@narumitw/pi-btw@0.65.0"
           "npm:pi-subagents@0.90.0"
-          "npm:@plannotator/pi-extension@0.29.2"
+          "${piHunk}"
+          "npm:@plannotator/pi-extension@0.29.25"
           "npm:@dietrichgebert/ponytail@5.3.3"
-          "npm:pi-cliproxyapi-provider@0.16.21"
-          "npm:rea-agents@6.10.1"
+          "npm:pi-cliproxyapi-provider@0.16.35"
+          "npm:rea-agents@7.0.0"
         ];
 
         compaction = {
@@ -53,17 +98,21 @@ in {
         };
       };
 
-      # Vendored from github.com/JuliusBrussee/caveman @ 2fd153c
-      # (skills/caveman/SKILL.md, MIT). Terse-prose mode, pairs with ponytail.
       skills = [
+        # Vendored from github.com/JuliusBrussee/caveman @ 2fd153c
+        # (skills/caveman/SKILL.md, MIT). Terse-prose mode, pairs with ponytail.
         ./pi-skills/caveman
         ./pi-skills/gitlab
+        greatRussian
+        "${humanizerRu}/skills/humanizer-ru"
+        humanizer
       ];
 
       environment = {
         PI_CODING_AGENT_DIR.value = agentDir;
         PI_SKIP_VERSION_CHECK.value = "1";
         PI_TELEMETRY.value = "0";
+        PLANNOTATOR_BROWSER.value = "${pkgs.xdg-utils}/bin/xdg-open";
         AGENT_BROWSER_EXECUTABLE_PATH.value = "${pkgs.chromium}/bin/chromium";
         JAVA_HOME.value = "${pkgs.jdk21}/lib/openjdk";
         REA_JADX_MCP_JAR.value = "${config.home.homeDirectory}/.local/share/rea/android/jadx-headless-mcp-0.7.1-all.jar";
@@ -101,7 +150,8 @@ in {
     home.packages = with pkgs; [
       nodejs_24
       jdk21
-      python3
+      # Runtime dependencies for the humanizer-ru scanner.
+      (python3.withPackages (ps: [ps.razdel ps.pymorphy3]))
       gnumake
       stdenv.cc
       git
