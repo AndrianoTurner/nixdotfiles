@@ -2,7 +2,9 @@
   inputs,
   pkgs,
   ...
-}: {
+}: let
+  cursor = import ../../desktop-cursor.nix {inherit pkgs;};
+in {
   imports = [inputs.noctalia-greeter.nixosModules.default];
 
   services.displayManager.noctalia-greeter = {
@@ -12,9 +14,8 @@
 
     settings = {
       cursor = {
-        theme = "Bibata-Modern-Classic";
-        size = 24;
-        path = "${pkgs.bibata-cursors}/share/icons";
+        inherit (cursor) name size;
+        path = "${cursor.package}/share/icons";
       };
 
       appearance = {

@@ -2,6 +2,7 @@
   pkgs,
   lib,
   colors,
+  pointerCursor,
   ...
 }: {
   spawn-at-startup = [
@@ -103,6 +104,8 @@
   };
 
   cursor = {
+    theme = pointerCursor.name;
+    inherit (pointerCursor) size;
     hide-when-typing = true;
     hide-after-inactive-ms = 1500;
   };

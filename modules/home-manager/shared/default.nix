@@ -4,8 +4,7 @@
   pkgs,
   ...
 }: let
-  cursorTheme = "Bibata-Modern-Classic";
-  cursorSize = 24;
+  cursor = import ../../desktop-cursor.nix {inherit pkgs;};
 
   mergedWallpapers = pkgs.symlinkJoin {
     name = "merged-wallpapers";
@@ -41,19 +40,10 @@ in {
   home = {
     stateVersion = lib.mkDefault "22.05";
     sessionPath = ["$HOME/.local/bin"];
-    packages = with pkgs; [
-      bibata-cursors
-      libreoffice-stable
-    ];
-    sessionVariables = {
-      XCURSOR_THEME = cursorTheme;
-      XCURSOR_SIZE = toString cursorSize;
-    };
+    packages = [pkgs.libreoffice-stable];
     pointerCursor = {
       enable = true;
-      package = pkgs.bibata-cursors;
-      name = cursorTheme;
-      size = cursorSize;
+      inherit (cursor) package name size;
       gtk.enable = true;
       x11.enable = true;
     };

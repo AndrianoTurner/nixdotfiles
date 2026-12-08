@@ -10,6 +10,7 @@
       import ./settings.nix {
         inherit pkgs lib;
         colors = config.lib.stylix.colors.withHashtag;
+        inherit (config.home) pointerCursor;
       }
       // import ./keybinds.nix
       // import ./windowrules.nix;
