@@ -34,7 +34,7 @@ in {
         "https://mirror.yandex.ru/nixos/?priority=10"
         "http://mirror.yandex.ru/nixos/?priority=20"
         "https://cache.nixos.org/?priority=40"
-        "https://noctalia.cachix.org/?priority=50"
+        "https://noctalia-cache.outerhaven.ru/?priority=50"
       ];
 
       trusted-public-keys = [
