@@ -43,13 +43,14 @@ in {
     sessionPath = ["$HOME/.local/bin"];
     packages = with pkgs; [
       bibata-cursors
-      libreoffice-fresh
+      libreoffice-stable
     ];
     sessionVariables = {
       XCURSOR_THEME = cursorTheme;
       XCURSOR_SIZE = toString cursorSize;
     };
     pointerCursor = {
+      enable = true;
       package = pkgs.bibata-cursors;
       name = cursorTheme;
       size = cursorSize;
