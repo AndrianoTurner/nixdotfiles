@@ -9,6 +9,9 @@
   fonts.packages = [pkgs.nerd-fonts.jetbrains-mono];
   networking.networkmanager.enable = true;
 
+  # Trash and network locations in Luciole.
+  services.gvfs.enable = true;
+
   services.xserver.xkb = {
     layout = "us,ru";
     variant = ",";

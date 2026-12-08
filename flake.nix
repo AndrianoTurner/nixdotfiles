@@ -21,6 +21,9 @@
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
     };
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
+    };
     sops-nix = {
       url = "github:mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -7,6 +7,7 @@
     inputs.niri.homeModules.config
     inputs.zen-browser.homeModules.default
     inputs.noctalia.homeModules.default
+    inputs.luciole.homeModules.default
     ./font.nix
     ./pavucontrol.nix
     ./playerctl.nix
@@ -15,6 +16,7 @@
     ./zen-browser.nix
     ./vicinae.nix
     ./noctalia.nix
+    ./luciole.nix
     ./zed-editor
     ./telegram.nix
     ./kdeconnect.nix
@@ -28,11 +30,11 @@
       enable = true;
 
       defaultApplications = {
-        "inode/directory" = ["yazi.desktop"];
+        "inode/directory" = ["dev.noctalia.luciole.desktop"];
       };
 
       associations.added = {
-        "inode/directory" = ["yazi.desktop"];
+        "inode/directory" = ["dev.noctalia.luciole.desktop" "yazi.desktop"];
       };
     };
     mime.enable = true;

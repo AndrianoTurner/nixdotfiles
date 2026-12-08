@@ -1,0 +1,3 @@
+{...}: {
+  programs.luciole.enable = true;
+}
