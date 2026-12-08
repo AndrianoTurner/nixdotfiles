@@ -9,13 +9,13 @@
     settings = {
       "$schema" = "https://starship.rs/config-schema.json";
       format = lib.concatStrings [
-        "[](color_orange)"
+        "[](color_bg3)"
         "$os"
         "$username"
         "$hostname"
-        "[](bg:color_yellow fg:color_orange)"
+        "[](fg:color_bg3 bg:color_rose)"
         "$directory"
-        "[](fg:color_yellow bg:color_aqua)"
+        "[](fg:color_rose bg:color_aqua)"
         "$git_branch"
         "$git_status"
         "[](fg:color_aqua bg:color_blue)"
@@ -39,15 +39,15 @@
         color_blue = base0D;
         color_aqua = base0C;
         color_green = base0C;
-        color_orange = base09;
+        color_gold = base09;
         color_purple = base0D;
         color_red = base08;
-        color_yellow = base0A;
+        color_rose = base0A;
       };
 
       os = {
         disabled = false;
-        style = "bg:color_orange fg:color_fg0";
+        style = "bg:color_bg3 fg:color_rose";
         symbols = {
           Windows = "󰍲";
           Ubuntu = "󰕈";
@@ -92,20 +92,20 @@
 
       username = {
         show_always = true;
-        style_user = "bg:color_orange fg:color_fg0";
-        style_root = "bg:color_orange fg:color_fg0";
+        style_user = "bg:color_bg3 fg:color_text";
+        style_root = "bg:color_bg3 fg:color_red";
         format = "[ $user ]($style)";
       };
 
       hostname = {
         ssh_only = false;
-        style = "bg:color_orange fg:color_fg0";
-        format = "[@$hostname](bold $style)";
+        style = "bg:color_bg3 fg:color_text";
+        format = "[@$hostname ](bold $style)";
         disabled = false;
       };
 
       directory = {
-        style = "fg:color_fg0 bg:color_yellow";
+        style = "fg:color_fg0 bg:color_rose";
         format = "[ $path ]($style)";
         truncation_length = 3;
         truncation_symbol = "…/";
@@ -221,7 +221,7 @@
         vimcmd_symbol = "[](bold fg:color_green)";
         vimcmd_replace_one_symbol = "[](bold fg:color_purple)";
         vimcmd_replace_symbol = "[](bold fg:color_purple)";
-        vimcmd_visual_symbol = "[](bold fg:color_yellow)";
+        vimcmd_visual_symbol = "[](bold fg:color_gold)";
       };
     };
   };

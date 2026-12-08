@@ -1,4 +1,10 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: let
+  inherit (config.lib.stylix) colors;
+in {
   imports = [
     ./zoxide.nix
     ./starship.nix
@@ -83,20 +89,20 @@
       fish_vi_key_bindings
 
       set -g fish_color_normal normal
-      set -g fish_color_command F75D00
-      set -g fish_color_keyword F75D00
-      set -g fish_color_quote A8FF3E
-      set -g fish_color_redirection 00BFFF
-      set -g fish_color_end FF4500
-      set -g fish_color_error FF0000
-      set -g fish_color_param FFD700
-      set -g fish_color_comment 808080
-      set -g fish_color_selection --background=F75D00
-      set -g fish_color_search_match --background=F75D00
-      set -g fish_color_operator FF8C00
-      set -g fish_color_escape FF6347
-      set -g fish_color_autosuggestion 808080
-      set -g fish_pager_color_selected_background --background=F75D00
+      set -g fish_color_command ${colors.base0C}
+      set -g fish_color_keyword ${colors.base0D}
+      set -g fish_color_quote ${colors.base09}
+      set -g fish_color_redirection ${colors.base0A}
+      set -g fish_color_end ${colors.base0D}
+      set -g fish_color_error ${colors.base08}
+      set -g fish_color_param ${colors.base05}
+      set -g fish_color_comment ${colors.base04}
+      set -g fish_color_selection ${colors.base00} --background=${colors.base0C}
+      set -g fish_color_search_match ${colors.base00} --background=${colors.base0C}
+      set -g fish_color_operator ${colors.base0D}
+      set -g fish_color_escape ${colors.base0A}
+      set -g fish_color_autosuggestion ${colors.base04}
+      set -g fish_pager_color_selected_background --background=${colors.base02}
 
 
           # Nix dev shell aliases — only active inside nix develop
