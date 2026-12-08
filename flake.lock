@@ -844,7 +844,7 @@
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "tor-bridges": "tor-bridges",
-        "wallpaper-bank": "wallpaper-bank",
+        "wallpapers": "wallpapers",
         "zen-browser": "zen-browser"
       }
     },
@@ -1151,20 +1151,23 @@
         "type": "github"
       }
     },
-    "wallpaper-bank": {
+    "wallpapers": {
       "flake": false,
       "locked": {
-        "lastModified": 1795959683,
-        "narHash": "sha256-9YK9OtUsv+OIGEMJZ46/IH7u1jeoej6A/qG69SREZE0=",
-        "owner": "makccr",
-        "repo": "wallpapers",
-        "rev": "b2ae4c4a4b2a4b564f0a09c9762e3dea8343966b",
-        "type": "github"
+        "lastModified": 1796740459,
+        "narHash": "sha256-kRvsK6jafpKnR3gZ9zA7iu7sD9dYrzTOePAJwPCQu+w=",
+        "ref": "main",
+        "rev": "814920dd46af90e51a736d6203c3371624f90b1f",
+        "revCount": 1,
+        "shallow": false,
+        "type": "git",
+        "url": "ssh://git@github.com/AndrianoTurner/wallpapers.git"
       },
       "original": {
-        "owner": "makccr",
-        "repo": "wallpapers",
-        "type": "github"
+        "ref": "main",
+        "shallow": false,
+        "type": "git",
+        "url": "ssh://git@github.com/AndrianoTurner/wallpapers.git"
       }
     },
     "xwayland-satellite-stable": {

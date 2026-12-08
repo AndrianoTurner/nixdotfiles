@@ -5,14 +5,6 @@
   ...
 }: let
   cursor = import ../../desktop-cursor.nix {inherit pkgs;};
-
-  mergedWallpapers = pkgs.symlinkJoin {
-    name = "merged-wallpapers";
-    paths = [
-      ./wallpapers
-      "${inputs.wallpaper-bank}/wallpapers"
-    ];
-  };
 in {
   nix = {
     package = lib.mkDefault pkgs.nix;
@@ -34,7 +26,7 @@ in {
 
   xdg.configFile = {
     "face".source = ./face;
-    "wallpapers".source = mergedWallpapers;
+    "wallpapers".source = inputs.wallpapers;
   };
 
   home = {

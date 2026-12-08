@@ -43,8 +43,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    wallpaper-bank = {
-      url = "github:makccr/wallpapers";
+    wallpapers = {
+      url = "git+ssh://git@github.com/AndrianoTurner/wallpapers.git?ref=main&shallow=0";
       flake = false;
     };
 

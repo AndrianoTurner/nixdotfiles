@@ -73,18 +73,18 @@
         edge_smoothness = 0.05;
         transition_on_startup = true;
 
-        default.path = "${config.xdg.configHome}/wallpapers/Anime-Girl-Rain.png";
-        last.path = "${config.xdg.configHome}/wallpapers/Anime-Girl-Rain.png";
+        default.path = "${config.xdg.configHome}/wallpapers/f0h1g63sycfe1.jpg";
+        last.path = "${config.xdg.configHome}/wallpapers/f0h1g63sycfe1.jpg";
 
         monitors = {
-          "DP-1".path = "${config.xdg.configHome}/wallpapers/Anime-Girl-Rain.png";
-          "HDMI-A-1".path = "${config.xdg.configHome}/wallpapers/Fog-Forest-Everforest.png";
-          "HDMI-A-3".path = "${config.xdg.configHome}/wallpapers/Anime-Girl-Rain.png";
+          "DP-1".path = "${config.xdg.configHome}/wallpapers/f0h1g63sycfe1.jpg";
+          "HDMI-A-1".path = "${config.xdg.configHome}/wallpapers/ray-hennessy-9rloii_qmmw-unsplash.jpg";
+          "HDMI-A-3".path = "${config.xdg.configHome}/wallpapers/f0h1g63sycfe1.jpg";
         };
 
         favorite = [
           {
-            path = "${config.xdg.configHome}/wallpapers/Night_City.png";
+            path = "${config.xdg.configHome}/wallpapers/j8an62fvrnje1.jpg";
             theme_mode = "auto";
           }
         ];

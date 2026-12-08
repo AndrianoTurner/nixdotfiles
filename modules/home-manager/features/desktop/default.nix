@@ -64,6 +64,9 @@
 
       defaultApplications = {
         "inode/directory" = ["dev.noctalia.luciole.desktop"];
+        "image/jpeg" = ["swayimg.desktop"];
+        "image/png" = ["swayimg.desktop"];
+        "image/webp" = ["swayimg.desktop"];
       };
 
       associations.added = {
@@ -103,6 +106,7 @@
   home.packages = with pkgs; [
     wf-recorder
     wl-clipboard
+    swayimg
     typst
   ];
 }
