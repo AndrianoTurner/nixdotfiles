@@ -28,7 +28,7 @@
       "terraform"
       "nix"
       "docker-compose"
-      "gruvbox"
+      "rose-pine-theme"
       "typst"
       "git-firefly"
       "sql"

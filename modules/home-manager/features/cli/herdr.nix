@@ -14,7 +14,7 @@ in {
     source = (pkgs.formats.toml {}).generate "herdr-config.toml" {
       onboarding = false;
 
-      theme.name = "gruvbox";
+      theme.name = "rose-pine";
 
       ui.prompt_new_tab_name = false;
 

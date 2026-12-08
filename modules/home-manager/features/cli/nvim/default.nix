@@ -15,12 +15,27 @@
       typst.enable = true;
     };
 
+    plugins.colorscheme = ''
+      return {
+        {
+          dir = "${pkgs.unstablePkgs.vimPlugins.rose-pine}",
+          name = "rose-pine",
+          opts = { variant = "main" },
+        },
+        {
+          "LazyVim/LazyVim",
+          opts = { colorscheme = "rose-pine" },
+        },
+      }
+    '';
+
     extraPackages = with pkgs; [
       lua-language-server
       nil
       nixfmt
       rust-analyzer
       rustfmt
+      statix
       stylua
       taplo
       typst

@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   ...
@@ -6,7 +7,10 @@
   programs.niri = {
     package = pkgs.niri;
     settings =
-      import ./settings.nix {inherit pkgs lib;}
+      import ./settings.nix {
+        inherit pkgs lib;
+        colors = config.lib.stylix.colors.withHashtag;
+      }
       // import ./keybinds.nix
       // import ./windowrules.nix;
   };

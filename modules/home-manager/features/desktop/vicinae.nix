@@ -17,7 +17,7 @@
 
       theme = {
         dark = {
-          name = "gruvbox-dark";
+          name = "rose-pine";
           icon_theme = "default";
         };
       };

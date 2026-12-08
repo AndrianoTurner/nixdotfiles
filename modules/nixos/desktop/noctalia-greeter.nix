@@ -18,6 +18,7 @@
       };
 
       appearance = {
+        scheme = "Rosé Pine";
         hide_logo = true;
       };
 

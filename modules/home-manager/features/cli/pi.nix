@@ -62,6 +62,7 @@ in {
         enableInstallTelemetry = false;
         enableAnalytics = false;
         quietStartup = false;
+        theme = "system";
 
         packages = [
           "npm:pi-web-access@0.48.0"

@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  colors,
   ...
 }: {
   spawn-at-startup = [
@@ -57,9 +58,9 @@
     focus-ring = {
       enable = true;
       width = 4;
-      active.color = "#eab676";
-      inactive.color = "#282828";
-      urgent.color = "#9b0000";
+      active.color = colors.base0A;
+      inactive.color = colors.base02;
+      urgent.color = colors.base08;
     };
 
     border.enable = false;
@@ -73,7 +74,7 @@
         height = 1080;
       };
       scale = 1;
-      background-color = "#282828";
+      background-color = colors.base00;
     };
 
     "Xiaomi Corporation Mi Monitor 5790010008157" = {
@@ -83,7 +84,7 @@
         refresh = 180.0;
       };
       scale = 1;
-      background-color = "#282828";
+      background-color = colors.base00;
       position = {
         x = -1920;
         y = 0;
@@ -97,6 +98,7 @@
         refresh = 74.973;
       };
       scale = 1;
+      background-color = colors.base00;
     };
   };
 

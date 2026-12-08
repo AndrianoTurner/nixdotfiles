@@ -99,9 +99,8 @@
 
       theme = {
         mode = "dark";
-        source = "wallpaper";
-        builtin = "Noctalia";
-        wallpaper_scheme = "m3-tonal-spot";
+        source = "builtin";
+        builtin = "Rosé Pine";
       };
 
       notification = {

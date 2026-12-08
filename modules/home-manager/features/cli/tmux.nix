@@ -15,14 +15,6 @@
     plugins = with pkgs.tmuxPlugins; [
       vim-tmux-navigator
       tmux-which-key
-
-      {
-        plugin = gruvbox;
-        extraConfig = ''
-          set -g @tmux-gruvbox 'dark'
-          set -g @tmux-gruvbox-statusbar-alpha 'true'
-        '';
-      }
     ];
 
     extraConfig = ''

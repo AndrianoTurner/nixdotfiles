@@ -10,6 +10,8 @@
     # Home manager
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    stylix.url = "github:nix-community/stylix/release-26.11";
+    stylix.inputs.nixpkgs.follows = "nixpkgs";
     lazyvim-nix = {
       url = "github:pfassina/lazyvim-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";

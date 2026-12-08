@@ -28,6 +28,7 @@
     ];
 
     shellAliases = {
+      cat = "bat --plain --paging=never";
       l = "lsd -l";
       la = "lsd -a";
       lla = "lsd -la";

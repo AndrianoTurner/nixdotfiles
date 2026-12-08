@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   pkgs,
   ...
@@ -8,6 +9,7 @@
     inputs.zen-browser.homeModules.default
     inputs.noctalia.homeModules.default
     inputs.luciole.homeModules.default
+    inputs.stylix.homeModules.stylix
     ./font.nix
     ./pavucontrol.nix
     ./playerctl.nix
@@ -21,6 +23,37 @@
     ./telegram.nix
     ./kdeconnect.nix
   ];
+
+  stylix = {
+    enable = true;
+    autoEnable = false;
+    polarity = "dark";
+    base16Scheme = "${inputs.stylix.inputs.tinted-schemes}/base16/rose-pine.yaml";
+
+    targets = {
+      alacritty = {
+        enable = true;
+        fonts.enable = false;
+        opacity.enable = false;
+      };
+      bat.enable = true;
+      gtk = {
+        enable = true;
+        fonts.enable = false;
+      };
+      qt = {
+        enable = true;
+        fonts.enable = false;
+      };
+      tmux.enable = true;
+      yazi.enable = true;
+      zen-browser = {
+        enable = true;
+        fonts.enable = false;
+        profileNames = [config.home.username];
+      };
+    };
+  };
 
   # GUI password prompt for polkit actions (run0, pkexec) on Wayland.
   services.polkit-gnome.enable = true;

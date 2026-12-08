@@ -1,6 +1,6 @@
 {pkgs, ...}: {
   programs.zed-editor.userSettings = {
-    theme = "Gruvbox Dark";
+    theme = "Rosé Pine";
 
     cli_default_open_behavior = "new_window";
 
