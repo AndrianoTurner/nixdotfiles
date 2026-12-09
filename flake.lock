@@ -636,11 +636,11 @@
         "pi": "pi"
       },
       "locked": {
-        "lastModified": 1796834638,
-        "narHash": "sha256-lBVxhH7cZyrw53pOdBtfqLNunv+cCku1EQSC0yozMJk=",
+        "lastModified": 1796841611,
+        "narHash": "sha256-727XVpom3XcdlXPkc7b2HQ8dQzTMvwXE+Jum+/55EZY=",
         "owner": "AndrianoTurner",
         "repo": "multica-pi-agent",
-        "rev": "3410d2c0af5a14822a14c863491217ba9cbfd65a",
+        "rev": "e59cb4f5f7c9df6b5d1ded43a2f423f31e3b9f7d",
         "type": "github"
       },
       "original": {
