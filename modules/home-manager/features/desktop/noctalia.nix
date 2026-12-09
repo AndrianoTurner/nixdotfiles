@@ -97,8 +97,13 @@
         };
       };
 
+      # shell_mode pins Noctalia's own surfaces (bar, panels, lockscreen).
+      # Theme mode alone is not enough: a GUI change to "auto" is persisted to
+      # $XDG_STATE_HOME/noctalia/settings.toml, which overrides config.toml and
+      # follows the day/night schedule.
       theme = {
         mode = "dark";
+        shell_mode = "dark";
         source = "builtin";
         builtin = "Rosé Pine";
       };
