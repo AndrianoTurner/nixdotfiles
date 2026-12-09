@@ -32,7 +32,7 @@ in {
     }
 
     (lib.mkIf cfg.enable {
-      environment.systemPackages = [cfg.package];
+      environment.systemPackages = [cfg.package pkgs.unstablePkgs.thronectl];
 
       security.wrappers.ThroneCore = lib.mkIf cfg.tunMode.enable {
         source = "${cfg.package}/share/throne/ThroneCore";
