@@ -66,6 +66,9 @@
       url = "github:modem-dev/hunk";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    multica-pi-worker = {
+      url = "github:AndrianoTurner/multica-pi-agent";
+    };
   };
 
   outputs = {

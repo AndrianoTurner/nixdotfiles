@@ -21,7 +21,17 @@
     "${repoRoot}/modules/nixos/optional/throne.nix"
     "${repoRoot}/modules/nixos/optional/steam.nix"
     "${repoRoot}/modules/nixos/optional/tor.nix"
+    inputs.multica-pi-worker.nixosModules.default
   ];
+
+  services.multica-pi-worker = {
+    enable = true;
+    serverUrl = "https://multica.outerhaven.ru";
+    httpsProxy = "http://172.17.0.1:2080";
+  };
+
+  # The worker module supports either OCI backend; this host uses Docker.
+  virtualisation.oci-containers.backend = "docker";
 
   home-manager.users.andriano = import ./home.nix;
 
