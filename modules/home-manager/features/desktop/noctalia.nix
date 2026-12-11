@@ -85,7 +85,7 @@
         favorite = [
           {
             path = "${config.xdg.configHome}/wallpapers/j8an62fvrnje1.jpg";
-            theme_mode = "auto";
+            theme_mode = "dark";
           }
         ];
 
