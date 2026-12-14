@@ -21,6 +21,7 @@
     ./luciole.nix
     ./zed-editor
     ./telegram.nix
+    ./freecad.nix
     ./kdeconnect.nix
   ];
 

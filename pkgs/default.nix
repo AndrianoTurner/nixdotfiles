@@ -1,7 +1,11 @@
 # Custom packages, that can be defined similarly to ones from nixpkgs
 # You can build them using 'nix build .#example'
-pkgs: {
+pkgs: let
+  freecad-mcp = pkgs.callPackage ./freecad-mcp {};
+in {
   # example = pkgs.callPackage ./example { };
+  freecad-appimage = pkgs.callPackage ./freecad-appimage {inherit freecad-mcp;};
+  inherit freecad-mcp;
   ilspy = pkgs.callPackage ./ilspy {};
   pi-acp = pkgs.callPackage ./pi-acp {};
   agent-browser-bin = pkgs.callPackage ./agent-browser-bin {};

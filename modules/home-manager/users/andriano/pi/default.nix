@@ -14,6 +14,11 @@
       exposure = "direct";
       description = "Context7: current, version-specific library documentation lookup";
     };
+    mcpServers.freecad = {
+      command = "${pkgs.freecad-mcp}/bin/freecad-mcp";
+      exposure = "deferred";
+      description = "FreeCAD: edit the open FreeCAD document, run scripts, FEM analysis (needs FreeCAD open with its MCP addon RPC server started)";
+    };
     mcpServers.rea = {
       command = "${pkgs.nodejs_24}/bin/node";
       args = [
