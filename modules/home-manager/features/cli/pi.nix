@@ -66,18 +66,18 @@ in {
 
         packages = [
           "npm:pi-web-access@0.48.0"
-          "npm:pi-agent-browser-native@0.9.65"
+          "npm:pi-agent-browser-native@0.9.83"
           "npm:@juicesharp/rpiv-todo@2.16.0"
           "npm:@juicesharp/rpiv-ask-user-question@2.16.0"
           "npm:billion-context@0.1.219"
           "git:github.com/monadix/pi-universal-usage@52aed97d5c6c406aa45e09bbe235b866f8848677"
-          "npm:@narumitw/pi-btw@0.65.0"
+          "npm:@narumitw/pi-btw@0.67.2"
           "npm:pi-subagents@0.90.0"
           "${piHunk}"
-          "npm:@plannotator/pi-extension@0.29.25"
-          "npm:@dietrichgebert/ponytail@5.3.3"
-          "npm:pi-cliproxyapi-provider@0.16.35"
-          "npm:rea-agents@7.0.0"
+          "npm:@plannotator/pi-extension@0.29.31"
+          "npm:@dietrichgebert/ponytail@5.4.0"
+          "npm:pi-cliproxyapi-provider@0.16.42"
+          "npm:rea-agents@7.1.0"
         ];
 
         compaction = {
