@@ -135,17 +135,21 @@ in {
       # (#1158/#1662) and every model request dies as "Connection error."
       # (seen 2026-11-10: cpa and deepseek both, 0 tokens, ~620ms).
       pi.inline = false;
-      # Model egress must ride Throne (localhost:2080): chatgpt.com answers a
-      # geo-block 403 HTML page otherwise, which bili reports as
-      # "Responses exchange ended without a terminal event". bili strips
-      # http(s)_proxy from its own proxy child, so name it here explicitly.
-      upstreamProxy = "${proxy}";
+      # Providers default to direct egress; only explicitly routed hosts use
+      # Throne (localhost:2080). bili strips http(s)_proxy from its own proxy
+      # child, so name it on each route that needs it.
+      proxy = "";
+      upstreamProxyMode = "direct";
       # The cpa (cliproxyapi) is on the private mesh; Throne cannot reach it and
       # drops the connection (bili "proxy-reset" -> pi 502 acp-proxy failure).
-      # Empty proxy = explicitly direct for this host only.
       providers."http://172.16.20.91:8317".proxy = "";
       providers."https://api.deepseek.com".proxy = "";
       providers."https://opencode.ai".proxy = "";
+      # OpenAI needs Throne: chatgpt.com answers a geo-block 403 HTML page
+      # otherwise, which bili reports as "Responses exchange ended without a
+      # terminal event".
+      providers."https://api.openai.com".proxy = proxy;
+      providers."https://chatgpt.com".proxy = proxy;
     };
 
     home.packages = with pkgs; [
