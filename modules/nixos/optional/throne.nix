@@ -12,7 +12,7 @@ in {
 
   options.programs.throne = {
     enable = lib.mkEnableOption "Throne, a GUI proxy configuration manager";
-    package = lib.mkPackageOption pkgs.unstablePkgs "throne" {};
+    package = lib.mkPackageOption pkgs "throne" {};
 
     tunMode = {
       enable = lib.mkEnableOption "TUN mode of Throne";
@@ -26,13 +26,13 @@ in {
     {
       programs.throne = {
         enable = true;
-        package = pkgs.unstablePkgs.throne;
+        package = pkgs.throne;
         tunMode.enable = true;
       };
     }
 
     (lib.mkIf cfg.enable {
-      environment.systemPackages = [cfg.package pkgs.unstablePkgs.thronectl];
+      environment.systemPackages = [cfg.package pkgs.thronectl];
 
       security.wrappers.ThroneCore = lib.mkIf cfg.tunMode.enable {
         source = "${cfg.package}/share/throne/ThroneCore";
