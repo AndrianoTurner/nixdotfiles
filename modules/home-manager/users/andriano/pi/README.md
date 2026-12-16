@@ -14,10 +14,10 @@ repository's Nix workflow on unrelated projects.
 ## Routing and overrides
 
 - `scout`: DeepSeek Flash, low reasoning, bounded read-only reconnaissance.
-- `implementer-fast`: GPT-6.2 Sol, low reasoning, routine scoped implementation.
-- `implementer-hard`: Sol, high reasoning, difficult or correctness-sensitive work.
-- `reviewer`: Sol, xhigh reasoning, independent stable-diff review without fixes.
-- `code-quality-reviewer`: GPT-6.2 Sol, high reasoning, final Rust idiom and
+- `implementer-fast`: GPT-6.3 Astra, low reasoning, routine scoped implementation.
+- `implementer-hard`: GPT-6.3 Astra, medium reasoning, difficult or correctness-sensitive work.
+- `reviewer`: GPT-6.3 Astra, medium reasoning, independent stable-diff review without fixes.
+- `code-quality-reviewer`: GPT-6.3 Astra, medium reasoning, final Rust idiom and
   maintenance review. Reviews the whole repository when requested.
 - `checker`: GPT Luna, minimal reasoning, prescribed non-auto-fix checks.
 

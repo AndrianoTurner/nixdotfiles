@@ -8,29 +8,29 @@ let
       writer = false;
     };
     implementer-fast = {
-      model = "gpt-6.2-sol";
+      model = "gpt-6.3-astra";
       thinking = "low";
       description = "Complete scoped implementation with a clear approach";
       body = ./agents/worker.md;
       writer = true;
     };
     implementer-hard = {
-      model = "gpt-6.1-sol";
-      thinking = "high";
+      model = "gpt-6.3-astra";
+      thinking = "medium";
       description = "Difficult debugging, ambiguity, and correctness-sensitive implementation";
       body = ./agents/worker.md;
       writer = true;
     };
     reviewer = {
-      model = "gpt-6.1-sol";
-      thinking = "xhigh";
+      model = "gpt-6.3-astra";
+      thinking = "medium";
       description = "Independent read-only review of a stable final diff";
       body = ./agents/reviewer.md;
       writer = false;
     };
     code-quality-reviewer = {
-      model = "gpt-6.2-sol";
-      thinking = "high";
+      model = "gpt-6.3-astra";
+      thinking = "medium";
       description = "Read-only Rust idiom and maintainability review";
       body = ./agents/code-quality-reviewer.md;
       writer = false;
