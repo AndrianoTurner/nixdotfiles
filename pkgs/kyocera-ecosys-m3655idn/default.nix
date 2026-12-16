@@ -5,7 +5,6 @@
   cups,
   dbus,
   zlib,
-  patchPpdFilesHook,
 }:
 stdenv.mkDerivation {
   pname = "kyocera-ecosys-m3655idn";
@@ -15,7 +14,6 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [
     autoPatchelfHook
-    patchPpdFilesHook
   ];
 
   buildInputs = [
@@ -29,14 +27,18 @@ stdenv.mkDerivation {
 
   installPhase = ''
     runHook preInstall
+    # Keep the filter name relative so queue PPDs copied by CUPS resolve it via
+    # ServerBin instead of pinning a store path that GC removes after updates.
+    # Drop the vendor prefilter: it is not shipped and only warns when missing.
+    sed -i \
+      -e '/^\*cupsPreFilter:/d' \
+      -e 's|/usr/lib/cups/filter/kyofilter_X|kyofilter_X|' \
+      Kyocera_ECOSYS_M3655idn.ppd
     install -Dm644 Kyocera_ECOSYS_M3655idn.ppd \
       $out/share/cups/model/Kyocera/Kyocera_ECOSYS_M3655idn.ppd
     install -Dm755 kyofilter_X $out/lib/cups/filter/kyofilter_X
     runHook postInstall
   '';
-
-  # The vendor PPD calls /usr/lib/cups/filter/kyofilter_X; rewrite it to the store path.
-  ppdFileCommands = ["kyofilter_X"];
 
   meta = {
     description = "CUPS PPD and filter for the Kyocera ECOSYS M3655idn (vendor Linux package 10.0)";
