@@ -58,6 +58,9 @@ in {
       enable = true;
 
       settings = {
+        defaultProvider = "openai-codex";
+        defaultModel = "gpt-6.3-astra";
+        defaultThinkingLevel = "medium";
         defaultProjectTrust = "ask";
         enableInstallTelemetry = false;
         enableAnalytics = false;
