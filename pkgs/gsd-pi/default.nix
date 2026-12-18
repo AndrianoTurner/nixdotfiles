@@ -20,11 +20,10 @@ in
       runHook preInstall
       mkdir -p "$out/lib"
       mv node_modules "$out/lib/"
-      entry="$out/lib/node_modules/@opengsd/gsd-pi/dist/bootstrap.js"
-      # Bootstrap creates internal @gsd links before the store becomes read-only.
-      node "$entry" --version
+      gsd="$out/lib/node_modules/@opengsd/gsd-pi"
+      node "$gsd/scripts/link-workspace-packages.cjs"
       makeWrapper ${nodejs_24}/bin/node "$out/bin/gsd" \
-        --unset PI_CODING_AGENT_DIR --add-flags "$entry"
+        --unset PI_CODING_AGENT_DIR --add-flags "$gsd/dist/bootstrap.js"
       runHook postInstall
     '';
 

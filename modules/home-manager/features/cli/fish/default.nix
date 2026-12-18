@@ -87,6 +87,7 @@ in {
 
     interactiveShellInit = ''
       fish_vi_key_bindings
+      abbr --erase gsd # plugin-git shadows GSD Pi
 
       set -g fish_color_normal normal
       set -g fish_color_command ${colors.base0C}
