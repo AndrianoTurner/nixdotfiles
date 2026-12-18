@@ -6,22 +6,6 @@
 }: let
   json = pkgs.formats.json {};
 
-  gsdModels = pkgs.runCommand "gsd-models.json" {} ''
-    ${pkgs.nodejs_24}/bin/node --input-type=module > "$out" <<'JS'
-    import { MODELS as pi } from '${config.programs.pi.coding-agent.package}/lib/node_modules/@earendil-works/pi-ai/dist/models.generated.js';
-    import { MODELS as gsd } from '${pkgs.gsd-pi}/lib/node_modules/@opengsd/gsd-pi/packages/pi-ai/dist/models.generated.js';
-
-    const provider = 'openai-codex';
-    const models = Object.values(pi[provider]).filter(model => !(model.id in gsd[provider]));
-    const providers = {};
-    if (models.length) {
-      const { api, baseUrl } = models[0];
-      providers[provider] = { api, baseUrl, models };
-    }
-    console.log(JSON.stringify({ providers }));
-    JS
-  '';
-
   # Read Context7's API key at connect time so it never lands in the store.
   mcpConfig = json.generate "pi-mcp.json" {
     mcpServers.context7 = {
@@ -63,8 +47,6 @@ in {
   home.file =
     (lib.mapAttrs' (name: text: lib.nameValuePair ".pi/agent/agents/${name}.md" {inherit text;}) (import ./_agents.nix))
     // {
-      ".gsd/agent/models.json".source = gsdModels;
-
       # Read-only store symlink: `pi mcp add` writes will fail, edit here.
       ".pi/agent/mcp.json".source = mcpConfig;
 

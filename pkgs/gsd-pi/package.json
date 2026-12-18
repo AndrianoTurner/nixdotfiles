@@ -1,7 +1,0 @@
-{
-  "name": "gsd-pi-wrapper",
-  "private": true,
-  "dependencies": {
-    "@opengsd/gsd-pi": "1.23.0"
-  }
-}
