@@ -97,16 +97,25 @@ coupled work directly. Give each child one objective, relevant paths,
 read/write ownership, acceptance criteria, and a compact report format.
 Use fresh context by default, not broad conversation history.
 
-Route reconnaissance to `scout`, routine scoped implementation to
-`implementer-fast`, difficult or correctness-sensitive work to
-`implementer-hard`, deterministic checks to `checker`, and warranted
-independent review to `reviewer`. Luna or DeepSeek may be selected when the
-user explicitly requests the alternative; never silently change models.
-When delegating to DeepSeek, use `deepseek/deepseek-flash`, not
-`deepseek/deepseek-v4-pro`.
-Use the main agent's current provider unless the user explicitly requests a
-different provider. If no suitable subagent is available on that provider, ask
-before switching providers.
+Route reconnaissance to `scout`, routine implementation to `worker`, and
+complex or correctness-sensitive implementation to `specialist`. Use `architect`
+for design analysis, `checker` for prescribed checks, `verifier` for independent
+criterion-by-criterion acceptance, and `reviewer` for warranted independent
+review. Role models, tools, and trusted prompt content are defined together in
+`_routing.nix`; honor that policy and verify a role's resolved launch contract
+before delegating. Never switch providers or models as an automatic fallback.
+When choosing between approved implementation models, prefer
+`opencode-go/deepseek-v4.1-flash` (DeepSeek Flash) over
+`openai-codex/gpt-6-luna` (Luna), unless the user explicitly chose another model
+or a fixed role default requires it.
+
+Plannotator approvals are handed off in the current session through the
+handoff extension without creating a new session or switching the Lead model.
+
+For Rust work, load the `rust-skills` skill when relevant. Prefer a project's
+own rust-skills instructions when present, apply only rules relevant to the
+task, and let repository guidance win. Programming language alone does not
+require a language-based review requirement.
 
 Permit one writer per checkout/worktree. These roles must not delegate again.
 The parent owns decisions, integration, publication, and final validation.
@@ -122,10 +131,9 @@ state, checkpoint it and hand off a narrowly scoped task to a fresh session
 instead of repeatedly resuming it.
 
 Run local checks appropriate to the change and available diagnostics before
-asking the user to run them. For tasks that change Rust code, run the read-only
-`code-quality-reviewer` on the stable final diff after local checks and before
-reporting completion. This is standing authorization for that review. Use it
-for whole-repository audits only when requested.
+asking the user to run them. Use independent review when required by project
+rules, requested by the user, or warranted by concrete compatibility, security,
+correctness, or performance risk; programming language alone is not a reason.
 
 Request general independent review when explicitly asked, or for concrete
 compatibility requirements, substantial structural changes, or meaningful

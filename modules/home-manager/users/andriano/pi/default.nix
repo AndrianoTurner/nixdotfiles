@@ -34,6 +34,8 @@
     executionMode = "external";
   };
 
+  routing = import ./_routing.nix;
+
   subagentConfig = json.generate "pi-subagent-config.json" {
     maxActiveAsyncRunsPerSession = 4;
     timeoutMs = 3600000;
@@ -54,6 +56,8 @@ in {
         ./APPEND_SYSTEM.md;
 
       ".pi/agent/AGENTS.md".source = ./AGENTS.md;
+
+      ".pi/agent/pi-routing.json".text = builtins.toJSON routing.policy;
 
       ".pi/agent/extensions/plannotator-handoff.ts".source =
         ./extensions/plannotator-handoff.ts;

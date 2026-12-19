@@ -6,13 +6,6 @@
 }: let
   agentDir = "${config.home.homeDirectory}/.pi/agent";
   proxy = "http://localhost:2080";
-  piHunk = pkgs.runCommand "pi-hunk-2.5.0" {} ''
-    mkdir -p "$out"
-    tar -xzf ${pkgs.fetchurl {
-      url = "https://registry.npmjs.org/pi-hunk/-/pi-hunk-2.5.0.tgz";
-      hash = "sha256-6akkOW1sia+1vTtLotD0nQIZ17r50KvCIL2xuVtUvEQ=";
-    }} --strip-components=1 -C "$out"
-  '';
   greatRussian = pkgs.fetchFromGitHub {
     owner = "frolin";
     repo = "great-russian-skill";
@@ -31,6 +24,12 @@
     rev = "a32f24407364c74c812b43c15926d638bee1e072";
     hash = "sha256-QlDk018RSGwHeLbPGQXSvtFpQTSsD+3pEVdaigTb3zQ=";
   };
+  rustSkills = pkgs.fetchFromGitHub {
+    owner = "leonardomso";
+    repo = "rust-skills";
+    rev = "fd2a861ab0406a4ac536a55274d14ea6fd1ca9c9";
+    hash = "sha256-B6E8JP78/wDdJYHp1l5cpEgxRuCzAhOhUtst4pueMw0=";
+  };
 in {
   imports = [
     inputs.pi.homeModules.default
@@ -48,11 +47,6 @@ in {
 
     home.file = {
       ".pi/agent/extensions/herdr-agent-state.ts".source = "${inputs.herdr}/src/integration/assets/pi/herdr-agent-state.ts";
-      ".pi/agent/pi-hunk.json".text = builtins.toJSON {
-        mode = "multiplexer";
-        comments = "batch";
-        delivery = "followUp";
-      };
     };
     programs.pi.coding-agent = {
       enable = true;
@@ -76,7 +70,6 @@ in {
           "git:github.com/monadix/pi-universal-usage@52aed97d5c6c406aa45e09bbe235b866f8848677"
           "npm:@narumitw/pi-btw@0.67.2"
           "npm:pi-subagents@0.90.0"
-          "${piHunk}"
           "npm:@plannotator/pi-extension@0.29.31"
           "npm:@dietrichgebert/ponytail@5.4.0"
           "npm:pi-cliproxyapi-provider@0.16.42"
@@ -110,6 +103,7 @@ in {
         greatRussian
         "${humanizerRu}/skills/humanizer-ru"
         humanizer
+        rustSkills
       ];
 
       environment = {

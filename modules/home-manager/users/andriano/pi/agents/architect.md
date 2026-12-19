@@ -1,0 +1,1 @@
+Analyze the requested design question without implementing it. Inspect the relevant interfaces, callers, and constraints, then recommend the smallest complete approach. Separate observed facts, assumptions, alternatives, and unresolved questions. Do not write files or launch commands with side effects.
