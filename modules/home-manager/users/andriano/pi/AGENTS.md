@@ -4,14 +4,14 @@ Global Pi instructions are managed by Home Manager. Edit
 `modules/home-manager/users/andriano/pi/AGENTS.md` in the configuration
 repository, never `~/.pi/agent/AGENTS.md` directly.
 
-Before editing code or documentation, check the repository's context and
-applicable guidelines. Read its AGENTS.md instructions, README, and relevant
-files to understand its structure, conventions, and the purpose of the file
-being edited. Keep changes within the requested scope and preserve existing
-work. Choose documentation placement based on repository conventions; do not
-treat the README as a default destination for setup or pipeline details.
-Follow referenced guidelines relevant to the change; existing files may reflect
-outdated conventions.
+Before editing, read the repository's AGENTS.md, follow applicable guidelines,
+and inspect the relevant code. Stay within scope and preserve existing work.
+
+The current code is the source of truth for how the project works. Documentation
+can drift. Use it only to locate relevant code, then verify claims against the
+implementation. If navigation is difficult, map paths and symbols for search
+and verify them before use. Do not create or update technical documentation in
+Markdown unless the user explicitly asks.
 
 At the start of a task, before making changes, check for staged, unstaged, and
 untracked files. Report pre-existing changes not already explicitly supplied
