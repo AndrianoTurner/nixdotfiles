@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   programs.zed-editor.userSettings.languages = {
     Python = {
       language_servers = [
@@ -13,7 +13,10 @@
     };
 
     Nix = {
-      formatter = "language_server";
+      formatter.external = {
+        command = "${pkgs.alejandra}/bin/alejandra";
+        arguments = ["--quiet"];
+      };
       format_on_save = "on";
       language_servers = ["nil"];
     };

@@ -3,10 +3,10 @@
   fetchurl,
 }: let
   pname = "meitou-launcher";
-  version = "1.26.2";
+  version = "1.29.0";
   src = fetchurl {
     url = "https://github.com/VlcekM/MeitouClient/releases/download/launcher-v${version}/MeitouLauncher-linux-x64.AppImage";
-    hash = "sha256-nMA9hAPU8SYunsMHP64R9lu8n+ZLipkng2/iKtPSUSA=";
+    hash = "sha256-1Km8rmONqyiS31YKV1nyHmxzxosBhVqtdxpc7WfI9Vg=";
   };
   contents = appimageTools.extract {inherit pname version src;};
 in

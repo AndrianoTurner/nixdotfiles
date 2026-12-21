@@ -1,16 +1,5 @@
 {pkgs, ...}: {
   programs.zed-editor.userSettings.lsp = {
-    "nil" = {
-      initialization_options = {
-        formatting = {
-          command = [
-            "${pkgs.alejandra}/bin/alejandra"
-            "--quiet"
-            "--"
-          ];
-        };
-      };
-    };
     "csharp-ls" = {
       binary = {
         path = "${pkgs.csharp-ls}/bin/csharp-ls";

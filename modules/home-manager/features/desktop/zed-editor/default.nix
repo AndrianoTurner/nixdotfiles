@@ -19,6 +19,7 @@
     mutableUserSettings = false;
     mutableUserKeymaps = false;
     mutableUserTasks = false;
+    userSettings.restore_on_startup = "empty_tab";
 
     extensions = [
       "ansible"
