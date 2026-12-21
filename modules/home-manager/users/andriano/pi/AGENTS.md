@@ -60,7 +60,9 @@ additions; independent review must check these criteria too.
 
 Prefer existing tools and declarative configuration over custom scripts. Add
 scripting only where those cannot express the required behavior, and keep it
-minimal.
+minimal. When a suitable maintained library or standard-library facility exists
+for an established format or protocol, use it instead of hand-writing a parser,
+encoder, or similar implementation.
 
 Questions, requests for ideas, and tentative suggestions (such as "any idea
 how…?" or "maybe add…") are requests for discussion, not permission to edit
