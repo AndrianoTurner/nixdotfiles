@@ -25,6 +25,7 @@
   time.timeZone = "Europe/Moscow";
 
   home-manager.useGlobalPkgs = true;
+  home-manager.useUserPackages = true;
   home-manager.extraSpecialArgs = {
     inherit inputs repoRoot;
   };
