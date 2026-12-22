@@ -62,18 +62,19 @@ in {
         theme = "system";
 
         packages = [
-          "npm:pi-web-access@0.48.0"
-          "npm:pi-agent-browser-native@0.9.83"
+          "npm:pi-web-access@0.49.0"
+          "npm:pi-agent-browser-native@0.9.92"
           "npm:@juicesharp/rpiv-todo@2.16.0"
           "npm:@juicesharp/rpiv-ask-user-question@2.16.0"
           "npm:billion-context@0.1.219"
           "git:github.com/monadix/pi-universal-usage@52aed97d5c6c406aa45e09bbe235b866f8848677"
-          "npm:@narumitw/pi-btw@0.67.2"
-          "npm:pi-subagents@0.90.0"
-          "npm:@plannotator/pi-extension@0.29.31"
+          "npm:@narumitw/pi-btw@0.68.1"
+          "npm:pi-subagents@0.91.0"
+          "npm:@plannotator/pi-extension@0.29.51"
           "npm:@dietrichgebert/ponytail@5.4.0"
-          "npm:pi-cliproxyapi-provider@0.16.42"
-          "npm:rea-agents@7.1.0"
+          "npm:pi-cliproxyapi-provider@0.17.0"
+          "npm:rea-agents@7.2.0"
+          "npm:modern-web-guidance@1.0.5"
         ];
 
         compaction = {

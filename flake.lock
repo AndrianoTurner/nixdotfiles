@@ -1017,11 +1017,11 @@
         "nixpkgs-x86_64-darwin": "nixpkgs-x86_64-darwin_2"
       },
       "locked": {
-        "lastModified": 1797206021,
-        "narHash": "sha256-4gxsXROInPyrBcZEBgY13fldr5TGvgj624ktWAx4vEM=",
+        "lastModified": 1797876041,
+        "narHash": "sha256-ZFwriCsnw9jtLomPvlCv4GjfNPc3OUIsQPDqUVjte6k=",
         "owner": "lukasl-dev",
         "repo": "pi.nix",
-        "rev": "111bb37f28eb91a8a0d7a51997f549f66aa0c07b",
+        "rev": "bf5a87b05a5ca11ba7711e5a22e49e8d58dbe5d9",
         "type": "github"
       },
       "original": {
