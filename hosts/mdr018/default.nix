@@ -15,6 +15,7 @@
     "${repoRoot}/modules/nixos/optional/docker.nix"
     "${repoRoot}/modules/nixos/optional/throne.nix"
     "${repoRoot}/modules/nixos/optional/qemu.nix"
+    "${repoRoot}/modules/nixos/optional/remote-builders.nix"
     "${repoRoot}/modules/nixos/optional/tor.nix"
     "${repoRoot}/modules/nixos/optional/kyocera-m3655idn.nix"
   ];
