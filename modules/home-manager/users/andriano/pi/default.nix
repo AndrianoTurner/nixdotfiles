@@ -39,7 +39,6 @@
   subagentConfig = json.generate "pi-subagent-config.json" {
     maxActiveAsyncRunsPerSession = 4;
     timeoutMs = 3600000;
-    toolDescriptionMode = "compact";
   };
 in {
   programs.pi.coding-agent.settings = {
