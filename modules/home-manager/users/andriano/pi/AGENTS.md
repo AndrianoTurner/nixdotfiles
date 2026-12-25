@@ -40,6 +40,12 @@ unless the command is an absolute path. On remote machines, use their normal
 privilege-escalation mechanism unless explicitly instructed otherwise. Elevated
 access does not relax the approval boundaries above.
 
+## Network access
+
+If a request to a non-Russian internet resource times out, retry with
+`http://localhost:2080` as the HTTP proxy. If it still fails, ask the user to
+start the proxy.
+
 Prefer the smallest change that fully satisfies the request. Add documentation,
 rules, or abstractions only when they meet a concrete need; avoid repeating
 existing guidance. Keep feature documentation proportional to the feature's
