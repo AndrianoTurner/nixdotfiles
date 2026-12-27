@@ -37,7 +37,7 @@
   routing = import ./_routing.nix;
 
   subagentConfig = json.generate "pi-subagent-config.json" {
-    maxActiveAsyncRunsPerSession = 4;
+    maxActiveAsyncRunsPerSession = 8;
     timeoutMs = 3600000;
   };
 in {

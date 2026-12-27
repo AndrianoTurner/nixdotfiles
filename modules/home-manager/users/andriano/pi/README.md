@@ -29,7 +29,7 @@ Child roles inherit project context and skills, but not the lead's global
 instructions. Each receives the shared child-agent rules and its role-specific
 prompt in a fresh context. Read-only roles have no Bash tool; checker can run
 prescribed commands, and worker and specialist can edit within their assigned
-scope. Nested delegation is disabled, with at most four asynchronous runs per
+scope. Nested delegation is disabled, with at most eight asynchronous runs per
 session.
 
 ## Plannotator
