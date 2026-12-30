@@ -16,8 +16,22 @@
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
-  networking.hostName = "inu";
-  networking.useDHCP = true;
+  networking = {
+    hostName = "inu";
+    useDHCP = false;
+    usePredictableInterfaceNames = false;
+    interfaces.eth0.ipv4.addresses = [
+      {
+        address = "172.16.20.67";
+        prefixLength = 20;
+      }
+    ];
+    defaultGateway = {
+      address = "172.16.16.1";
+      interface = "eth0";
+    };
+    nameservers = ["172.16.0.101"];
+  };
   services.qemuGuest.enable = true;
 
   boot.initrd = {
