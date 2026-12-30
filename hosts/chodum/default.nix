@@ -15,6 +15,7 @@
     "${repoRoot}/modules/nixos/optional/throne.nix"
     "${repoRoot}/modules/nixos/optional/systemd-boot.nix"
     "${repoRoot}/modules/nixos/optional/tor.nix"
+    "${repoRoot}/modules/nixos/optional/bootvine.nix"
   ];
 
   home-manager.users.andriano = import ./home.nix;
