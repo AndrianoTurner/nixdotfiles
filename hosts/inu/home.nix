@@ -41,6 +41,6 @@ in {
     sessionPath = ["$HOME/.local/bin"];
     sessionVariables.JAVA_HOME = "${pkgs.jdk21}/lib/openjdk";
     sessionVariables.THRONE_KEY_FILE = "${config.home.homeDirectory}/.config/Throne/config/api.key";
-    packages = with pkgs; [docker-compose vault-bin ouch thronectl];
+    packages = with pkgs; [docker-compose ouch thronectl];
   };
 }

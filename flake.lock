@@ -1427,13 +1427,13 @@
         "revCount": 1,
         "shallow": false,
         "type": "git",
-        "url": "ssh://git@github.com/AndrianoTurner/wallpapers.git"
+        "url": "https://github.com/AndrianoTurner/wallpapers.git"
       },
       "original": {
         "ref": "main",
         "shallow": false,
         "type": "git",
-        "url": "ssh://git@github.com/AndrianoTurner/wallpapers.git"
+        "url": "https://github.com/AndrianoTurner/wallpapers.git"
       }
     },
     "xwayland-satellite-stable": {

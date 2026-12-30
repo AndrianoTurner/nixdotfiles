@@ -44,7 +44,7 @@
     };
 
     wallpapers = {
-      url = "git+ssh://git@github.com/AndrianoTurner/wallpapers.git?ref=main&shallow=0";
+      url = "git+https://github.com/AndrianoTurner/wallpapers.git?ref=main&shallow=0";
       flake = false;
     };
 
