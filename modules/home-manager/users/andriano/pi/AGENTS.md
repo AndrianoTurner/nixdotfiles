@@ -100,6 +100,8 @@ specify otherwise.
 
 ## Delegation and verification
 
+By default, run subagents asynchronously: do not block waiting or poll for them. Continue dependent work when completion notifications arrive, unless the user explicitly asks you to wait.
+
 Delegate only when independent work justifies it. Handle trivial or tightly
 coupled work directly. Give each child one objective, relevant paths,
 read/write ownership, acceptance criteria, and a compact report format.
