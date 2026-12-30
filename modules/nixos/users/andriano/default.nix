@@ -9,9 +9,9 @@ in {
     ./sops.nix
   ];
 
-  users.mutableUsers = true;
+  users.mutableUsers = false;
   users.users.andriano = {
-    initialPassword = "changeme";
+    hashedPasswordFile = config.sops.secrets.andriano-pass.path;
     isNormalUser = true;
     shell = pkgs.fish;
     extraGroups = ifTheyExist [

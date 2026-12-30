@@ -138,6 +138,13 @@
         ];
       };
 
+      inu = nixpkgs.lib.nixosSystem {
+        inherit specialArgs;
+        modules = [
+          ./hosts/inu
+        ];
+      };
+
       chodum = nixpkgs.lib.nixosSystem {
         inherit specialArgs;
         modules = [
